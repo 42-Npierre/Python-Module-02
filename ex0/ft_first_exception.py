@@ -9,19 +9,18 @@ def test_temperature() -> None:
     try:
         temperature = input_temperature("25")
         print(f"Temperature is now {temperature}°C")
-    except:
-        print("invalid literal for int() with base 10: 25")
+    except ValueError as error:
+        print(f"Caught input_temperature error: {error}")
     print()
     print("input date is 'abc'")
     try:
         temperature = input_temperature("abc")
-        print(f"Temperature is now abc")
-    except:
-        print("invalid literal for int() with base 10: abc")
+        print(f"Temperature is now {temperature}°C")
+    except ValueError as error:
+        print(f"Caught input_temperature error: {error}")
     print()
     print("All tests completed - program didn't crash!")
-    
+
 
 if __name__ == "__main__":
     test_temperature()
-
